@@ -587,7 +587,9 @@ box .resumebtn .btn span {
     }
 
     .clickBtn {
-    margin-top: 6rem;
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
   }
 
 .clickBtn .btn {
