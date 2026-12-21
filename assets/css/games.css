@@ -1,0 +1,10 @@
+.games-showcase { padding: 4rem 1.5rem; text-align: center; }
+.games-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2rem auto 0;
+}
+.games-list article { padding: 1.5rem; border: 2px solid #2451d6; border-radius: 10px; }
+.games-list a { display: inline-block; margin-top: .5rem; font-weight: bold; }
