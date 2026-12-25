@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>🎁 You’ve got a Christmas surprise!</title>
+<meta name="description" content="Someone wrapped a gift just for you. Tap to open it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎁 You’ve got a Christmas surprise!">
+<meta property="og:description" content="Someone wrapped a gift just for you. Tap to open it.">
+<meta property="og:image" content="https://www.jamdarsaroj.com.np/christmas-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.jamdarsaroj.com.np/christmas-cover.png">
+<meta name="claude:search" content="A 3D Christmas gift box that opens to reveal a personal message. A visitor can also wrap a new gift by typing a friend's name and a wish. A digital Christmas greeting card with falling snow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#10263f;--ink:#f3f7ff;--card:#fff;--text:#1c2433;--red:#c8243a;--red2:#8f1428;--gold:#ffcb47}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;text-align:center;overflow-x:hidden;padding:24px 16px}
+h1{font-size:1.8rem;margin:8px 0}
+button{font:700 1rem Fraunces,Georgia,serif;background:var(--gold);color:var(--text);border:0;border-radius:99px;padding:12px 24px;cursor:pointer}
+.wrap{position:relative;max-width:420px;margin:0 auto}
+.stage{height:460px;perspective:900px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:90px}
+#card{position:absolute;z-index:3;top:28px;left:8px;right:8px;margin:0 auto;max-height:320px;overflow:auto;box-shadow:0 12px 30px #0008}
+.lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;border-top:2px solid #6b7f99}
+.lights i,.spark{width:11px;height:15px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 4px var(--c)}
+.lights i{opacity:.3}
+.lit .lights i{animation:blink 1s infinite alternate}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+.glow{position:absolute;left:50%;bottom:30px;width:340px;height:120px;margin-left:-170px;border-radius:50%;background:radial-gradient(closest-side,#ffcb4788,transparent);opacity:0;transition:opacity 1s .5s}
+.lit .glow{opacity:1}
+.deco{position:absolute;bottom:40px;font-size:3rem;opacity:0;transform:scale(0);transition:all .6s 1s}
+.lit .deco{opacity:1;transform:scale(1)}
+.spark{position:absolute;left:50%;top:230px;width:8px;height:8px;z-index:2;pointer-events:none;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y));opacity:0}}
+.box{width:160px;height:160px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(35deg);animation:sway 5s ease-in-out infinite alternate;cursor:pointer;background:none;padding:0;border-radius:0}
+@keyframes sway{to{transform:rotateX(-22deg) rotateY(55deg)}}
+.f{position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red)}
+.s{background-color:var(--red2)}
+.lid{position:absolute;left:-8px;top:-18px;width:176px;height:36px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.lid .f{height:36px;inset:0}
+.top{position:absolute;width:176px;height:176px;left:0;top:-70px;transform:translateZ(0) rotateX(90deg);background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),linear-gradient(transparent 42%,var(--gold) 42% 58%,transparent 58%),#e03a50}
+.bow{position:absolute;left:58px;top:-34px;width:30px;height:30px;border:9px solid var(--gold);border-radius:50% 50% 0 50%}
+.bow+.bow{left:90px;border-radius:50% 50% 50% 0}
+.open .lid{animation:drop 1.3s ease-in forwards}
+@keyframes drop{35%{transform:translateY(-120px) rotateZ(25deg) rotateX(40deg)}80%{transform:translate(-85px,200px) rotateZ(-22deg)}90%{transform:translate(-90px,180px) rotateZ(-14deg)}100%{transform:translate(-95px,195px) rotateZ(-18deg)}}
+.card{background:var(--card);color:var(--text);max-width:420px;margin:0 auto 20px;padding:24px;border-radius:14px;border-top:8px solid var(--red)}
+.card p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15rem;line-height:1.6}
+#card{display:none}#card.show{display:block;animation:rise .9s 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(180px) scale(.1)}}
+label{display:block;text-align:left;margin-top:10px}
+input,textarea{width:100%;font:1rem Fraunces,Georgia,serif;padding:10px;border:1px solid #aab;border-radius:8px;margin:4px 0;background:#fff;color:var(--text)}
+.snow{position:fixed;top:0;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(100vh)}}
+@media(prefers-reduced-motion:reduce){.box{animation:none}.snow{display:none}}
+dialog.card{margin:auto;width:calc(100% - 32px);text-align:center}
+dialog::backdrop{background:#000a}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<div id="hint">Tap the gift to open it</div>
+<div class="wrap" id="wrapBox">
+<div class="lights" id="lights"></div><div class="glow"></div>
+<span class="deco" style="left:4px">🎄</span><span class="deco" style="right:4px">⛄</span><span class="deco" style="right:70px;bottom:20px;font-size:2rem">🍬</span>
+<div class="stage">
+<button class="box" id="box" aria-label="Open your gift">
+<span class="f" style="transform:translateZ(80px)"></span><span class="f s" style="transform:rotateY(90deg) translateZ(80px)"></span><span class="f s" style="transform:rotateY(-90deg) translateZ(80px)"></span><span class="f" style="transform:rotateY(180deg) translateZ(80px)"></span>
+<span class="lid"><span class="f" style="transform:translateZ(88px)"></span><span class="f s" style="transform:rotateY(90deg) translateZ(88px)"></span><span class="f s" style="transform:rotateY(-90deg) translateZ(88px)"></span><span class="f" style="transform:rotateY(180deg) translateZ(88px)"></span><span class="top"></span><span class="bow"></span><span class="bow"></span></span>
+</button>
+</div>
+<div class="card" id="card"><h2 id="to"></h2><p id="msg"></p><div id="from"></div></div>
+</div>
+<button id="make">Wrap a gift for a friend</button>
+<dialog class="card" id="form">
+<button id="close" style="float:right;padding:4px 12px" aria-label="Close">✕</button>
+<label>Friend’s name<input id="iTo" maxlength="40"></label>
+<label>Your message (optional)<textarea id="iMsg" rows="4" maxlength="300"></textarea></label>
+<label>Your name<input id="iFrom" maxlength="40" ></label>
+<button id="wrap">Wrap this gift</button>
+<div id="done" role="status"></div>
+<div id="share" hidden><input id="link" readonly aria-label="Gift link"><button id="copy">Copy link</button> <button id="send">Share</button> <a id="preview" target="_blank" rel="noopener">Preview</a></div>
+</dialog>
+<button id="mute" hidden>Stop music</button>
+<script>
+const $=id=>document.getElementById(id);
+let ac=null,timer,sender='';
+function stop(){clearTimeout(timer);if(ac)ac.close();ac=null;$('mute').hidden=true}
+function play(){
+ stop();
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();ac.resume();
+ const F={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+ const song='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2';
+ let t=ac.currentTime+.1;
+ for(const n of song.split(' ')){
+  const len=parseFloat(n.slice(1))*.27,o=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o.frequency.value=F[n[0]];
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len;
+ }
+ timer=setTimeout(play,(t-ac.currentTime+.5)*1000);
+ $('mute').hidden=false;
+}
+const enc=o=>'g-'+Array.from(new TextEncoder().encode(JSON.stringify(o)),b=>b.toString(16).padStart(2,'0')).join('');
+const A1=['May your days sparkle like fairy lights','May your heart stay warm all winter','May every little wish of yours find its way to you','May your home be loud with laughter','May good news keep knocking on your door','May your worries melt like snow in the sun','May you always find reasons to smile','May this season wrap you in comfort'];
+const A2=['and your cup stay full of something warm','and your plate never run out of sweets','and the people you love stay close','and your dreams grow a little bigger','and luck walk beside you','and your nights be peaceful','and kindness find you everywhere','and the new year treat you gently'];
+const A3=['You make ordinary days brighter. ✨','I’m so glad you’re in my life. 💛','The world is nicer with you in it. 🌟','You deserve all the good things. 🎁','Stay just as wonderful as you are. 🎄','Here’s to many more memories together. 🥂','You are a gift yourself. 🎀','Sending you the biggest hug. 🤗'];
+const sweet=s=>`${A1[s%8]}, ${A2[(s*3+Math.floor(s/8))%8]}. ${A3[(s*5+Math.floor(s/64))%8]}`;
+function nextSeed(){
+ let s=Math.floor(Math.random()*512);
+ try{const p=localStorage.getItem('seed');if(p!==null)s=(Number(p)+1)%512;localStorage.setItem('seed',s)}catch(e){}
+ return s;
+}
+function load(){
+ let d=null;
+ try{const h=location.hash.slice(3);if(location.hash.startsWith('#g-'))d=JSON.parse(new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)))))}catch(e){}
+ const [to,msg,from,n]=d||['friend','Merry Christmas! I hope your day is full of warm food, loud laughter and people you love.','Saroj'];
+ sender=d?to:'';
+ $('make').textContent=d?'Wrap a gift for someone else':'Wrap a gift for a friend';
+ $('title').textContent='A gift for '+to;
+ $('to').textContent='Merry Christmas, '+to+'!';
+ $('msg').textContent=[msg,d?sweet(n??[...location.hash].reduce((a,c)=>(a*31+c.charCodeAt(0))%512,0)):''].filter(Boolean).join('\n\n');
+ $('from').textContent=from?'With love, '+from:'';
+ $('box').classList.remove('open');$('card').className='card';$('hint').hidden=false;
+ stop();$('make').hidden=!!d;$('wrapBox').classList.remove('lit');
+}
+$('box').onclick=()=>{$('box').classList.add('open');$('card').className='card show';$('hint').hidden=true;play();
+ if($('wrapBox').classList.contains('lit'))return;
+ $('wrapBox').classList.add('lit');$('make').hidden=false;
+ for(let i=0;i<30;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`--c:${colors[i%4]};--x:${Math.random()*320-160}px;--y:${Math.random()*260-200}px`;$('wrapBox').append(s);setTimeout(()=>s.remove(),1500)}
+};
+const colors=['#ff4d5e','#ffcb47','#4de08a','#5ab8ff'];
+for(let i=0;i<12;i++){const b=document.createElement('i');b.style.cssText=`--c:${colors[i%4]};animation-delay:${i%3*.3}s`;$('lights').append(b)}
+$('mute').onclick=stop;
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Copied'}
+ catch(e){$('link').select();$('copy').textContent='Press and hold the link to copy'}
+};
+$('make').onclick=()=>{
+ stop();$('iTo').value=$('iMsg').value=$('done').textContent='';$('share').hidden=true;
+ let saved='';try{saved=localStorage.getItem('from')||''}catch(e){}
+ $('iFrom').value=sender||saved;$('form').showModal();
+};
+$('close').onclick=()=>$('form').close();
+$('send').onclick=async()=>{
+ try{await navigator.share({text:'🎁 I wrapped a Christmas gift for you. Open it!',url:$('link').value})}
+ catch(e){if(!navigator.share)$('copy').click()}
+};
+$('wrap').onclick=()=>{
+ const to=$('iTo').value.trim(),msg=$('iMsg').value.trim();
+ if(!to){$('done').textContent='Add your friend’s name first.';return}
+ const code=enc([to,msg,$('iFrom').value.trim(),nextSeed()]);
+ $('link').value=location.origin+location.pathname+'#'+code;
+ $('share').hidden=false;$('copy').textContent='Copy link';
+ $('preview').href=$('link').value;
+ try{localStorage.setItem('from',$('iFrom').value.trim())}catch(e){}
+ $('done').textContent='Wrapped for '+to+'. Copy or share the link below.';
+};
+addEventListener('hashchange',load);load();
+for(let i=0;i<35;i++){const s=document.createElement('i');s.className='snow';s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;document.body.append(s)}
+</script>
+</body>
+</html>
