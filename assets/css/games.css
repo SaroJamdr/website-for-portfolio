@@ -37,3 +37,66 @@
 @media (prefers-reduced-motion:reduce){
   .nav-games, .nav-games .g-icon, .nav-games::after{ animation:none }
 }
+
+/* games css */
+/* Change these 5 variables to match your site's colours */
+/* Colours: change these to match your site */
+:root {
+  --g-bg: #ffffff;
+  --g-surface: #fff7ed;
+  --g-border: #fed7aa;
+  --g-text: #1f2937;
+  --g-muted: #6b7280;
+  --g-accent: #f97316;
+}
+
+/* Page */
+body {
+  margin: 0;
+  background: var(--g-bg);
+  color: var(--g-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Header */
+.site-nav { padding: 16px 24px; border-bottom: 1px solid #f3f4f6; }
+.site-brand { font-size: 1.15rem; font-weight: 700; color: var(--g-text); text-decoration: none; transition: color .2s; }
+.site-brand:hover { color: var(--g-accent); }
+
+/* Title and grid */
+.games { max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; text-align: center; }
+.games h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.games-sub { margin: 0 0 32px; color: var(--g-muted); }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; text-align: left; }
+
+/* Game card */
+.game-card {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--g-border);
+  border-radius: 14px;
+  transition: box-shadow .3s, border-color .3s;
+  animation: card-in .6s ease both;
+  animation-delay: calc(var(--i) * .14s);
+}
+.game-card:hover, .game-card:focus-visible { border-color: var(--g-accent); box-shadow: 0 10px 28px rgba(249, 115, 22, .28); }
+.game-cover { display: block; aspect-ratio: 400 / 260; overflow: hidden; background: var(--g-surface); }
+.game-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.game-card:hover img, .game-card:focus-visible img { transform: scale(1.14); }
+.game-info { display: block; padding: 16px 18px 20px; }
+.game-info h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.game-info p { margin: 0 0 14px; font-size: .95rem; line-height: 1.5; color: var(--g-muted); }
+.game-info small { color: var(--g-muted); }
+.g-new { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--g-accent); color: #1f1300; font-size: .7rem; vertical-align: middle; }
+
+/* Keyboard focus */
+a:focus-visible { outline: 3px solid var(--g-accent); outline-offset: 2px; }
+
+@keyframes card-in { from { opacity: 0; transform: translateY(22px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card { animation: none; }
+  .game-cover img { transition: none; }
+}

@@ -1,0 +1,25 @@
+/* Add or edit games here. Put your direct link in "url". */
+const GAMES = [
+//   { name: 'Tic-Tac-Toe', url: '#', cover: '/assets/images/ttt.svg',
+//     description: 'Play X against the computer. It is good, but not perfect.', addedAt: '2026-11-01' },
+  { name: 'Gully Dash', url: 'https://gully-dash.ai.studio/', cover: '/assets/images/gully.svg',
+    description: 'Endless 3-lane runner. Switch lanes, jump low barriers, dodge crates, and collect coins.', addedAt: '2026-12-10' },
+//   { name: 'Snake', url: '#', cover: '/assets/images/snake.svg',
+//     description: 'Eat, grow, and avoid the walls.', addedAt: '2026-12-18' }
+];
+
+const formatDate = (d) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+/* "New" badge shows for 30 days */
+const isNew = (d) => (Date.now() - new Date(d)) / 864e5 <= 30;
+
+document.getElementById('games-grid').innerHTML = GAMES.map((game, i) => `
+  <a class="game-card" href="${game.url}" style="--i:${i}">
+    <span class="game-cover"><img src="${game.cover}" alt="${game.name} cover" width="400" height="260"></span>
+    <span class="game-info">
+      <h2>${game.name}${isNew(game.addedAt) ? '<span class="g-new">New</span>' : ''}</h2>
+      <p>${game.description}</p>
+      <small>Added ${formatDate(game.addedAt)}</small>
+    </span>
+  </a>`).join('');
