@@ -3,7 +3,10 @@ const GAMES = [
 //   { name: 'Tic-Tac-Toe', url: '#', cover: '/assets/images/ttt.svg',
 //     description: 'Play X against the computer. It is good, but not perfect.', addedAt: '2026-11-01' },
   { name: 'Gully Dash', url: 'https://gully-dash.ai.studio/', cover: '/assets/images/gully.svg',
-    description: 'Endless 3-lane runner. Switch lanes, jump low barriers, dodge crates, and collect coins.', addedAt: '2026-12-10' },
+    description: 'Endless 3-lane runner. Switch lanes, jump low barriers, dodge crates, and collect coins.' },
+  { name: 'Last Page', url: 'https://last-page.ai.studio/', cover: '/assets/images/last_page_cover.gif',
+    description: 'A puzzle adventure where every line counts.' },
+  
 //   { name: 'Snake', url: '#', cover: '/assets/images/snake.svg',
 //     description: 'Eat, grow, and avoid the walls.', addedAt: '2026-12-18' }
 ];
@@ -20,6 +23,8 @@ document.getElementById('games-grid').innerHTML = GAMES.map((game, i) => `
     <span class="game-info">
       <h2>${game.name}${isNew(game.addedAt) ? '<span class="g-new">New</span>' : ''}</h2>
       <p>${game.description}</p>
-      <small>Added ${formatDate(game.addedAt)}</small>
     </span>
-  </a>`).join('');
+  </a>`).join('');  
+  
+  
+  // <small>Added ${formatDate(game.addedAt)}</small>
