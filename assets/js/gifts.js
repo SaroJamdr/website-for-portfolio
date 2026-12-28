@@ -1,8 +1,8 @@
 /* Add or edit gifts here. Put your direct link in "url". */
 const GAMES = [
-  { name: 'Christmas Gift', url: 'christmas-gift.html', cover: '/assets/images/christmas-gift.svg',
+  { name: 'Christmas Gift', url: 'christmas-gift.html', cover: '/assets/images/gifts/christmas-gift.svg',
     description: 'Catch the falling gifts and spread some holiday cheer.' },
-  { name: 'New Year', url: 'newyear.html', cover: '/assets/images/newyear-gift.svg',
+  { name: 'New Year', url: 'newyear.html', cover: '/assets/images/gifts/newyear-gift.svg',
     description: 'Welcome 2027 with a bang. Open the gift and see what is inside!' },
 ];
 
