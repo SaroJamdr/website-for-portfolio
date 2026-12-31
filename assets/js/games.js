@@ -15,7 +15,7 @@ const GAMES = [
     description: 'A puzzle adventure where every line counts.'
   },
   {
-    name: 'Dandi Bio Championship', url: 'https://dandi-biyo-championship.ai.studio', cover: '/assets/images/games/Dandi.gif',
+    name: 'Dandi Bio Championship', url: 'https://dandi-biyo-championship.ai.studio', cover: '/assets/images/games/dandi_cover.gif',
     description: 'Flip it. Hit it. Rule the village!'
   },
   {
