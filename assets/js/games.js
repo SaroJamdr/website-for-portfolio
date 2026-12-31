@@ -19,6 +19,10 @@ const GAMES = [
     description: 'Flip it. Hit it. Rule the village!'
   },
   {
+    name: 'Yatra Nepal', url: 'https://yatra-nepal-52516636941.asia-southeast1.run.app', cover: '/assets/images/games/jatra.gif',
+    description: 'घुमौँ, सिकौँ, नेपाल चिनौँ! (Let\'s travel, learn, and explore Nepal!)'
+  },
+  {
     name: 'दशैंको पिङ', url: 'https://dashain-ko-ping.ai.studio', cover: '/assets/images/games/dashain_ping.gif',
     description: 'जति माथि, उति रमाइलो! (The higher you go, the more fun!) '
   },
