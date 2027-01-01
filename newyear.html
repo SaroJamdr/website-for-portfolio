@@ -31,7 +31,8 @@ a{color:#ffc85c}
 <main>
 <h1 id="title"></h1>
 <button id="launch">🚀 Tap to launch</button>
-<div class="glass" id="card" hidden><h2 id="to"></h2><p id="msg"></p><div id="from"></div></div>
+<div class="glass" id="card" hidden><h2 id="to"></h2><p><b id="cap"></b></p><p id="msg"></p><div id="from"></div>
+<button id="luck">🔮 Reveal my 2027 fortune</button><h3 id="fortune" role="status"></h3><small>Tap the sky for more fireworks 🎇</small></div>
 <button id="mute" hidden>Stop music</button>
 <button id="make">Send a New Year wish</button>
 </main>
@@ -39,6 +40,7 @@ a{color:#ffc85c}
 <input id="iTo" maxlength="40" placeholder="Friend’s name" aria-label="Friend’s name">
 <textarea id="iMsg" rows="3" maxlength="300" placeholder="Your message (optional)" aria-label="Your message"></textarea>
 <input id="iFrom" maxlength="40" placeholder="Your name" aria-label="Your name">
+<select id="iStyle" aria-label="Wish style" style="width:100%;padding:11px;border-radius:10px;margin:6px 0"><option value="0">💛 Sweet wish, gentle music</option><option value="1">😂 Funny wish, bouncy music</option></select>
 <button id="wrap">Create link</button><button id="close">Close</button>
 <div id="err" role="status"></div>
 <div id="share" hidden><input id="link" readonly aria-label="Wish link"><button id="copy">Copy link</button><button id="send">Share</button> <a id="preview" target="_blank" rel="noopener">Preview</a></div>
@@ -66,12 +68,18 @@ function year(){
  requestAnimationFrame(draw);
 })();
 function stop(){clearTimeout(timer);if(ac)ac.close();ac=null;$('mute').hidden=true}
+const caps=[['🌟✨ New year, new light 🕯️💫','🌸🥂 Here’s to a beautiful 2027 🦋🌈','📖🖊️ 365 fresh pages, write something lovely 🌷💖','🤗💛 Grateful for you, today and all year 🫶🎁'],['🎭🍿 New year, same drama, new episodes 📺😂','🐌🧠 2027 loading… brain still in 2026 ⏳🤯','😎🙈 My resolution: keep tolerating you 🤝🤣','🥗❌ Diet starts tomorrow. Again. 🍩🍕😋']];
+const F1=['I hope your phone battery lasts longer than your resolutions','May your salary arrive faster than your excuses','May your alarm finally learn to respect you','May your Wi-Fi be stronger than your willpower','May you find the other sock this year','May your selfies need no fifteen retakes','May your boss forget what Monday is','May your food deliveries never get lost'];
+const F2=['and may you reply to messages before 2028','and may your naps count as exercise','and may your gym membership remember your face','and may nobody ask when you are getting married','and may your snacks have zero calories','and may you stop saying five more minutes','and may your wallet gain the weight instead of you','and may you still owe me a treat'];
+const F3=['You’re welcome. 😎','Party is on you. 🍕','Don’t cry, it’s just my love. 😂','Screenshot this, I won’t say it again. 📸','Still your favourite person, obviously. 😌','Send sweets as thanks. 🍬','No refunds on this wish. 🧾','Try to behave this year. 🙃'];
+const funny=n=>`${F1[n%8]}, ${F2[(n*3+(n/8|0))%8]}. ${F3[(n*5+(n/64|0))%8]}`;
+let kind=0;
 function play(){
  stop();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();ac.resume();
  const F={g:392,a:440,C:523.25,D:587.33,E:659.25,G:783.99,A:880};
- const song='g1 C1.5 C.5 C1 E1 D1.5 C.5 D1 E1 C1.5 C.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E1 C1.5 a.5 a1 g1 C3';
+ const song=kind?'C.5 E.5 G.5 E.5 C.5 E.5 G1 A.5 A.5 G.5 E.5 D.5 E.5 C1 g.5 C.5 g.5 E.5 D.5 D.5 G1 A.5 G.5 E.5 D.5 C.5 g.5 C1':'g1 C1.5 C.5 C1 E1 D1.5 C.5 D1 E1 C1.5 C.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E1 C1.5 a.5 a1 g1 C3';
  let t=ac.currentTime+.1;
- for(const n of song.split(' ')){const len=+n.slice(1)*.45,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[n[0]];g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len}
+ for(const n of song.split(' ')){const len=+n.slice(1)*(kind?.3:.45),o=ac.createOscillator(),g=ac.createGain();o.type=kind?'square':'triangle';o.frequency.value=F[n[0]];g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(kind?.07:.22,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len}
  timer=setTimeout(play,(t-ac.currentTime+1)*1000);$('mute').hidden=false;
 }
 const A1=['May 2027 open bright new doors for you','May your new year shine like these fireworks','May every month bring you a reason to celebrate','May your boldest plans take flight','May 2027 be gentle with your heart','May good news find you early and often','May your days be light and full','May this be the year you have been waiting for'];
@@ -86,25 +94,36 @@ function load(){
  $('card').hidden=true;$('launch').hidden=false;$('make').hidden=!!d;
 }
 $('launch').onclick=()=>{
- const id=run;$('launch').hidden=true;play();burst(W/2,H*.3);year();
+ const id=run;$('launch').hidden=true;kind=d&&d[4]?1:0;play();
+ ['3','2','1'].forEach((n,i)=>setTimeout(()=>{if(id!==run)return;$('title').textContent=n;burst(W/2,H*.3)},i*800));
+ setTimeout(()=>{if(id===run)show(id)},2400);
+};
+function show(id){
+ $('title').textContent='🎉 Happy New Year! 🎉';$('fortune').textContent='';$('luck').hidden=false;
+ burst(W/2,H*.3);year();
  for(let i=1;i<14;i++)setTimeout(()=>{if(id===run)burst(Math.random()*W,Math.random()*H*.5)},i*450);
  setTimeout(()=>{if(id!==run)return;
   const [to,msg,from,n]=d||['friend','','',Math.random()*512|0];
-  $('to').textContent=`Happy New Year, ${to}!`;$('msg').textContent=[msg,sweet(n)].filter(Boolean).join('\n\n');
+  $('cap').textContent=caps[kind][n%4];
+  $('to').textContent=`Happy New Year, ${to}!`;$('msg').textContent=[msg,(kind?funny:sweet)(n)].filter(Boolean).join('\n\n');
   $('from').textContent=from?`With love, ${from}`:'';$('card').hidden=false;$('make').hidden=false;
  },1600);
 };
 $('mute').onclick=stop;
+const luck=['💼 A big opportunity is coming your way','✈️ A memorable journey awaits you','💰 Your hard work will pay off','🤝 A new friendship will surprise you','📚 You will master something new','🏡 Happy moments will fill your home','🌱 A small start will grow into something big','🎯 A goal you nearly gave up on is within reach'];
+$('luck').onclick=()=>{$('luck').hidden=true;$('fortune').textContent=luck[Math.random()*luck.length|0];for(let i=0;i<4;i++)burst(Math.random()*W,Math.random()*H*.6)};
+addEventListener('pointerdown',e=>{if($('launch').hidden&&!e.target.closest('button,dialog,input,a'))burst(e.clientX,e.clientY)});
 $('make').onclick=()=>{$('iTo').value=$('iMsg').value=$('err').textContent='';$('iFrom').value=d?d[0]:'';$('share').hidden=true;$('form').showModal()};
 $('close').onclick=()=>$('form').close();
 $('wrap').onclick=()=>{
  const to=$('iTo').value.trim();if(!to){$('err').textContent='Add your friend’s name first.';return}
- const bytes=new TextEncoder().encode(JSON.stringify([to,$('iMsg').value.trim(),$('iFrom').value.trim(),Math.random()*512|0]));
+ const bytes=new TextEncoder().encode(JSON.stringify([to,$('iMsg').value.trim(),$('iFrom').value.trim(),Math.random()*512|0,+$('iStyle').value]));
  $('link').value=location.origin+location.pathname+'#n-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
  $('preview').href=$('link').value;$('share').hidden=false;$('err').textContent='';$('copy').textContent='Copy link';
 };
+$('iStyle').onchange=()=>{$('share').hidden=true};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Copied'}catch(e){$('link').select()}};
-$('send').onclick=async()=>{try{await navigator.share({text:'🎆 I sent you a 2027 surprise. Open it!',url:$('link').value})}catch(e){if(!navigator.share)$('copy').click()}};
+$('send').onclick=async()=>{try{await navigator.share({text:+$('iStyle').value?'😂 Warning: funny 2027 wish inside. Open at your own risk!':'✨ I made a 2027 wish just for you. Open it!',url:$('link').value})}catch(e){if(!navigator.share)$('copy').click()}};
 addEventListener('hashchange',load);load();
 </script>
 </body>
